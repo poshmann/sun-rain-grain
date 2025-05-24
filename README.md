@@ -17,14 +17,6 @@ README.md # Project description and usage
 - Climate Data: DWD Climate Data Center ([link](https://opendata.dwd.de/climate_environment/CDC/))
 - Agricultural Data: Thünen Institute ([link](https://doi.org/10.3220/DATA20231117103252-0))
 
-## 🚀 Getting Started
-
-1. Clone the repo:  
-   `git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git`
-2. Navigate into the folder:  
-   `cd group-5-name-tbd`
-3. Create a virtual environment (optional but recommended)
-4. Install dependencies (if `requirements.txt` is added later)
 
 ## 📊 Goals
 
