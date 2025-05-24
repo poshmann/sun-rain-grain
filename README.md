@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # 🌾 Climate Impact on Agriculture in Germany (1980–2020)
 
 This project investigates how climate change influences agricultural output in Germany using historical weather data from the DWD Climate Data Center and agricultural crop yield data from the Thünen Institute.
@@ -42,13 +41,10 @@ Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/license
 
 Clone this repository and set up your environment:
 
-\`\`\`bash
+\\\bash
 git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
 cd group-5-name-tbd
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt  # Add later
-\`\`\`
+\\\
 
 ## 💡 How to Contribute
 
