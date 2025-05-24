@@ -14,7 +14,7 @@ We will combine long-term climate data from major DWD stations (1980–2020) wit
 
 ## 📁 Repository Structure
 
-\`\`\`text
+```text
 Sun Rain and Grain/
 ├── data/
 │   └── raw/                 # Raw climate data (.txt) from DWD and crop data from Thünen
@@ -27,7 +27,6 @@ Sun Rain and Grain/
 ├── LICENSE                  # Project license (e.g. MIT or CC-BY)
 ├── CONTRIBUTING.md          # Contribution guidelines
 └── CONDUCT.md               # Contributor Code of Conduct
-\`\`\`
 
 ## 🛰️ Data Sources
 
@@ -40,10 +39,9 @@ Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/license
 
 Clone this repository and set up your environment:
 
-\`\`\`bash
+```bash
 git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
 cd group-5-name-tbd
-\`\`\`
 
 ## 💡 How to Contribute
 
@@ -52,13 +50,12 @@ cd group-5-name-tbd
 
 ## ✨ Example: Load Climate Data (Pandas)
 
-\`\`\`python
+```python
 import pandas as pd
 
 df = pd.read_csv("data/raw/kl_Potsdam.txt", sep=";", skiprows=1)
 df['MESS_DATUM'] = pd.to_datetime(df['MESS_DATUM'], format='%Y%m%d')
 df[['TMK', 'RSK', 'SDK']].describe()
-\`\`\`
 
 ## 📄 License
 
