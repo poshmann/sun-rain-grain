@@ -6,9 +6,9 @@ This project investigates how climate change influences agricultural output in G
 
 The goal is to explore how variables like temperature, precipitation, and sunshine duration impact:
 
-- Crop yields over time and across regions
-- The distribution of crop types
-- Potential shifts in planting/harvesting patterns
+- Crop yields over time and across regions  
+- The distribution of crop types  
+- Potential shifts in planting/harvesting patterns  
 
 We will combine long-term climate data from major DWD stations (1980–2020) with crop yield data aggregated at the district level (1979–2021). The analysis includes exploratory data analysis, correlation modeling, and climate-agriculture interaction studies.
 
@@ -26,7 +26,7 @@ Sun Rain and Grain/
 ├── .gitignore               # Files to ignore in version control
 ├── LICENSE                  # Project license (e.g. MIT or CC-BY)
 ├── CONTRIBUTING.md          # Contribution guidelines
-├── CONDUCT.md               # Contributor Code of Conduct
+└── CONDUCT.md               # Contributor Code of Conduct
 \`\`\`
 
 ## 🛰️ Data Sources
@@ -65,9 +65,9 @@ df[['TMK', 'RSK', 'SDK']].describe()
 This project is licensed under the MIT License (see \`LICENSE\`).  
 The datasets are reused under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/), crediting DWD and Thünen Institute.
 
-## 🙋 Group 5: Sun Rain Grain (Research Software Engineering)
+## 🙋 Group 5: Sun Rain and Grain (Research Software Engineering)
 
-- Poshan Khanal
-- Qazi Novera Tansue Nasa
+- Poshan Khanal  
+- Qazi Novera Tansue Nasa  
 - Joudi Alzaeem
 
