@@ -47,7 +47,7 @@ cd group-5-name-tbd
 
 ## 💡 How to Contribute
 
-- Please read the [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to contribute to this project.
+- Please read the [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to contribute to this project.  
 - See our [CODE OF CONDUCT](./CONDUCT.md) for expected behavior in this project.
 
 ## ✨ Example: Load Climate Data (Pandas)
