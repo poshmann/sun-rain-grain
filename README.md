@@ -13,8 +13,10 @@ We will combine long-term climate data from major DWD stations (1980–2020) wit
 
 ## 📁 Repository Structure
 
-\`\`\`text
-group-5-name-tbd/
+## 📁 Repository Structure
+
+```text
+Sun Rain and Grain/
 ├── data/
 │   └── raw/                 # Raw climate data (.txt) from DWD and crop data from Thünen
 ├── notebooks/               # Jupyter notebooks for data exploration and modeling
@@ -26,7 +28,7 @@ group-5-name-tbd/
 ├── LICENSE                  # Project license (e.g. MIT or CC-BY)
 ├── CONTRIBUTING.md          # Contribution guidelines
 ├── CONDUCT.md               # Contributor Code of Conduct
-\`\`\`
+
 
 ## 🛰️ Data Sources
 
@@ -41,14 +43,17 @@ Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/license
 
 Clone this repository and set up your environment:
 
-\\\bash
+### 🚀 Getting Started
+
+Clone this repository and set up your environment:
+
+```bash
 git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
 cd group-5-name-tbd
-\\\
 
 ## 💡 How to Contribute
 
-- Please read the [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to contribute to this project.
+- Please read the [CONTRIBUTING](./CONTRIBUTING.md) for guidelines on how to contribute to this project.
 - Our [CODE OF CONDUCT](./CONDUCT.md) outlines the standards for behavior we expect from contributors.
 
 
@@ -57,11 +62,9 @@ cd group-5-name-tbd
 This project is licensed under the MIT License (see `LICENSE`).  
 The datasets are reused under **CC-BY 4.0**, crediting DWD and Thünen Institute.
 
-## 🙋 Team
+## 🙋 Team: Group 5 (Research Software Engineering)
 
-- Group 5 — Research Software Engineering   
 - Poshan Khanal
 - Qazi Novera Tansue Nasa
 - Joudi Alzaeem
-EOF
 
