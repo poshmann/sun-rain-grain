@@ -21,3 +21,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Allow raw data and output folder structure to be tracked
+!data/
+!data/raw/
+!data/raw/**
+
+!outputs/
+
+
