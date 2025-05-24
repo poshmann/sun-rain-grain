@@ -26,7 +26,8 @@ Sun Rain and Grain/
 ├── .gitignore               # Files to ignore in version control
 ├── LICENSE                  # Project license (e.g. MIT or CC-BY)
 ├── CONTRIBUTING.md          # Contribution guidelines
-└── CONDUCT.md               # Contributor Code of Conduct
+└── CONDUCT.md               # Contributor Code of Cond
+```
 
 ## 🛰️ Data Sources
 
@@ -42,6 +43,7 @@ Clone this repository and set up your environment:
 ```bash
 git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
 cd group-5-name-tbd
+```
 
 ## 💡 How to Contribute
 
@@ -56,6 +58,7 @@ import pandas as pd
 df = pd.read_csv("data/raw/kl_Potsdam.txt", sep=";", skiprows=1)
 df['MESS_DATUM'] = pd.to_datetime(df['MESS_DATUM'], format='%Y%m%d')
 df[['TMK', 'RSK', 'SDK']].describe()
+```
 
 ## 📄 License
 
