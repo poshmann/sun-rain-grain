@@ -1,25 +1,71 @@
-# Climate & Agriculture in Germany (1980–2020)
+cat << 'EOF' > README.md
+# 🌾 Climate Impact on Agriculture in Germany (1980–2020)
 
-This project investigates the impact of climate change on agricultural outcomes in Germany using DWD climate station data and crop yield statistics.
+This project investigates how climate change influences agricultural output in Germany using historical weather data from the DWD Climate Data Center and agricultural crop yield data from the Thünen Institute.
+
+## 🎯 Project Idea
+
+The goal is to explore how variables like temperature, precipitation, and sunshine duration impact:
+- Crop yields over time and across regions
+- The distribution of crop types
+- Potential shifts in planting/harvesting patterns
+
+We will combine long-term climate data from major DWD stations (1980–2020) with crop yield data aggregated at the district level (1979–2021). The analysis includes exploratory data analysis, correlation modeling, and climate-agriculture interaction studies.
 
 ## 📁 Repository Structure
 
-data/ # Raw climate and agricultural data
-notebooks/ # Jupyter notebooks for analysis and visualization
-src/ # Python scripts and helpers
-outputs/ # Figures, intermediate files
-README.md # Project description and usage
-.gitignore # Files to be ignored by Git
-
+\`\`\`text
+group-5-name-tbd/
+├── data/
+│   └── raw/                 # Raw climate data (.txt) from DWD and crop data from Thünen
+├── notebooks/               # Jupyter notebooks for data exploration and modeling
+├── src/                     # Python scripts and utilities
+├── outputs/                 # Plots, figures, intermediate files
+├── docs/                    # Requirements, diagrams, planning
+├── README.md                # Project description and instructions
+├── .gitignore               # Files to ignore in version control
+├── LICENSE                  # Project license (e.g. MIT or CC-BY)
+├── CONTRIBUTING.md          # Contribution guidelines
+├── CONDUCT.md               # Contributor Code of Conduct
+\`\`\`
 
 ## 🛰️ Data Sources
 
-- Climate Data: DWD Climate Data Center ([link](https://opendata.dwd.de/climate_environment/CDC/))
-- Agricultural Data: Thünen Institute ([link](https://doi.org/10.3220/DATA20231117103252-0))
+- **Climate Data**: DWD Climate Data Center  
+  [https://opendata.dwd.de/climate_environment/CDC/](https://opendata.dwd.de/climate_environment/CDC/)
+- **Agricultural Data**: Thünen Institute  
+  [https://doi.org/10.3220/DATA20231117103252-0](https://doi.org/10.3220/DATA20231117103252-0)
+
+Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## 🚀 Getting Started
+
+Clone this repository and set up your environment:
+
+\`\`\`bash
+git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
+cd group-5-name-tbd
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt  # Add later
+\`\`\`
+
+## 💡 How to Contribute
+
+- Please read the [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to contribute to this project.
+- Our [CODE OF CONDUCT](./CONDUCT.md) outlines the standards for behavior we expect from contributors.
 
 
-## 📊 Goals
+## 📄 License
 
-- Align DWD station data with crop yield records
-- Analyze trends in climate and agricultural outputs
-- Explore correlations, possibly with regression models
+This project is licensed under the MIT License (see `LICENSE`).  
+The datasets are reused under **CC-BY 4.0**, crediting DWD and Thünen Institute.
+
+## 🙋 Team
+
+- Group 5 — Research Software Engineering   
+- Poshan Khanal
+- Qazi Novera Tansue Nasa
+- Joudi Alzaeem
+EOF
+
