@@ -1,30 +1,71 @@
-cat << 'EOF' > CONTRIBUTING.md
-# Contributing to Climate & Agriculture Project
+# Contributing to Climate & Agriculture in Germany Project
 
-Thank you for considering contributing to this project! Here are a few guidelines to help you get started:
+Thank you for considering contributing to this project! We welcome ideas, feedback, and improvements from everyone in the group.
 
-## 🧠 How to Contribute
+## 🧠 How You Can Contribute
 
-- Report issues or bugs
-- Suggest enhancements
-- Submit pull requests
-cat << 'EOF' > CONTRIBUTING.md
-# Contributing to Climate & Agriculture Project
+- 📌 Report bugs or suggest enhancements
+- 🧪 Improve code or add new functionality
+- 📊 Improve documentation or visualizations
+- 🧼 Help with data cleaning or organization
+- 🔍 Review pull requests or offer constructive feedback
 
-Thank you for considering contributing to this project! Here are a few guidelines to help you get started:
+## 🛠️ Setup Instructions
 
-## 🧠 How to Contribute
+To contribute code:
 
-- Report issues or bugs
-- Suggest enhancements
-- Submit pull requests
-- Help improve documentation
-- Review other contributions
+1. **Fork the repository** (or clone it if you're already a collaborator):
 
-## 🛠️ Project Setup
+    ```bash
+    git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
+    cd group-5-name-tbd
+    ```
 
-1. Fork or clone the repository:
-   ```bash
-   git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
-   cd group-5-name-tbd
+2. **Create a virtual environment** (recommended):
 
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+
+3. **Install dependencies**:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4. **Create a new branch** for your changes:
+
+    ```bash
+    git checkout -b feature/your-feature-name
+    ```
+
+5. **After making changes, commit and push**:
+
+    ```bash
+    git add .
+    git commit -m "Brief description of the change"
+    git push origin feature/your-feature-name
+    ```
+
+6. Open a **merge request** on Git.UP and describe what you changed.
+
+## 🔄 Code Style
+
+- Follow PEP8 (Python style guide)
+- Use meaningful commit messages
+- Keep functions and files modular and well-named
+
+## 🤝 Collaboration Guidelines
+
+- Be respectful and inclusive
+- Ask questions — we can help each other
+- Use Git.UP issues to track bugs, suggestions, and work in progress
+
+## 📜 License
+
+By contributing to this project, you agree that your contributions will be licensed under the [MIT License](./LICENSE).
+
+---
+
+Thanks for helping make this project better!
