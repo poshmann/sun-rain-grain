@@ -31,14 +31,14 @@ or you can open and edit the diagram file here:
 
 # Non-Functional Requirements
 
-| Category            | Description                                                                 |
-|---------------------|-----------------------------------------------------------------------------|
-| **Usability**       | Notebooks and scripts must be readable, reproducible, and documented        |
-| **Reproducibility** | Full analysis must run from raw data to final results via versioned scripts |
-| **Scalability**     | Must handle over 40 years of daily climate data and 400+ German districts   |
-| **Portability**     | Should run on standard Python 3.8+ environments with documented dependencies|
-| **Maintainability** | Source code should be modular (in `src/`) for reuse and testing             |
-| **Licensing**       | Code is MIT-licensed, data under CC-BY 4.0 (DWD & Thünen Institute)         |
-| **Collaboration**   | Use Git for branching, commits, merges, and issue tracking                  |
+| Category            | Description                                                                      |
+|---------------------|----------------------------------------------------------------------------------|
+| **Usability**       | Notebooks and scripts must be readable, reproducible, and documented             |
+| **Reproducibility** | Full analysis must run from raw data to final results via versioned scripts      |
+| **Scalability**     | Workflow should handle increasing amounts of data without performance degradation|
+| **Portability**     | Should run on standard Python 3.8+ environments with documented dependencies     |
+| **Maintainability** | Source code should be modular (in `src/`) for reuse and testing                  |
+| **Licensing**       | Code is MIT-licensed, data under CC-BY 4.0 (DWD & Thünen Institute)              |
+| **Collaboration**   | Use Git for branching, commits, merges, and issue tracking                       |
 
 
