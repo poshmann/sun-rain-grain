@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0" version="27.0.9">
+  <diagram name="Data Analysis Workflow" id="UcVfH_5b2ANo5e-etYvy">
+    <mxGraphModel dx="988" dy="542" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6VdPj6348vFwGWPiHC6d-1" value="Start" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="140" y="10" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-2" value="Load Agricultural Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-3" value="Load Climate Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-4" value="Clean &amp; Preprocess Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="80" y="220" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-5" value="Merge Datasets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="290" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-6" value="Exploratory Data Analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="80" y="360" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-7" value="Modeling &amp; Correlation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="430" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-8" value="Interpret &amp; Evaluate Results" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="500" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-9" value="Export Results (Plots, CSVs)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="80" y="570" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-10" value="End" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="140" y="650" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-1" target="6VdPj6348vFwGWPiHC6d-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-2" target="6VdPj6348vFwGWPiHC6d-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-13" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-3" target="6VdPj6348vFwGWPiHC6d-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-14" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-4" target="6VdPj6348vFwGWPiHC6d-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-15" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-5" target="6VdPj6348vFwGWPiHC6d-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-16" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-6" target="6VdPj6348vFwGWPiHC6d-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-17" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-7" target="6VdPj6348vFwGWPiHC6d-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-18" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-8" target="6VdPj6348vFwGWPiHC6d-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6VdPj6348vFwGWPiHC6d-19" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="6VdPj6348vFwGWPiHC6d-9" target="6VdPj6348vFwGWPiHC6d-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
