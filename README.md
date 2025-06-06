@@ -1,6 +1,6 @@
 # 🌾 Climate Impact on Agriculture in Germany (1980–2020)
 
-This project investigates how climate change influences agricultural output in Germany using historical weather data from the DWD Climate Data Center and agricultural crop yield data from the Thünen Institute.
+In this project, we investigate the impact of seasonal rainfall and temperature on crop yields across different regions in Germany. Using weather data from the DWD Climate Data Center and agricultural production data, we build a reproducible Snakemake workflow to process, merge, and analyze the data. Our goal is to determine how seasonal climate variability influences agricultural output over time.
 
 ## 🎯 Project Idea
 
