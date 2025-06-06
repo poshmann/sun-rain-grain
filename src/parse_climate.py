@@ -7,17 +7,31 @@ import glob
 def main(input_files, output_file):
     dfs = []
     for file in input_files:
-        df = pd.read_csv(file, sep=';', skipinitialspace=True, na_values='-999')
+        print(f"Reading {file}...")
+        
+        # Step 1: Read the file
+        df = pd.read_csv(
+            file,
+            sep=';',
+            skipinitialspace=True,
+            na_values=['-999', '-999.0'],
+            engine='python'
+        )
+        
+        # Step 2: Drop the 'eor' column if it exists
+        df = df.drop(columns=["eor"], errors="ignore")
+        
+        # Step 3: Drop rows missing temperature or rainfall
+        df = df.dropna(subset=["TMK", "RSK"])
+
         dfs.append(df)
 
+    if not dfs:
+        print("No dataframes to merge. Exiting.")
+        return
+
     combined = pd.concat(dfs, ignore_index=True)
-    combined = combined.dropna(subset=['TMK', 'RSK'])  # drop rows with missing key climate values
-
+    print(f"Combined shape: {combined.shape}")
     combined.to_csv(output_file, index=False)
-
-if __name__ == "__main__":
-    input_pattern = sys.argv[1]  # e.g., "data/raw/*.txt"
-    output_path = sys.argv[2]    # e.g., "results/parsed_climate.csv"
-    files = glob.glob(input_pattern)
-    main(files, output_path)
+    print(f"Saved to: {output_file}")
 
