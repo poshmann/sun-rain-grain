@@ -1,6 +1,6 @@
 # 🌾 Climate Impact on Agriculture in Germany (1980–2020)
 
-In this project, we investigate the impact of seasonal rainfall and temperature on crop yields across different regions in Germany. Using weather data from the DWD Climate Data Center and agricultural production data, we build a reproducible Snakemake workflow to process, merge, and analyze the data. Our goal is to determine how seasonal climate variability influences agricultural output over time.
+In this project  named "Sun,Rain & Grain", we investigate the impact of seasonal rainfall and temperature on crop yields across different regions in Germany. Using weather data from the DWD Climate Data Center and agricultural production data, we build a reproducible Snakemake workflow to process, merge, and analyze the data. Our goal is to determine how seasonal climate variability influences agricultural output over time.
 
 ## 🎯 Project Idea
 
@@ -21,12 +21,13 @@ Sun Rain and Grain/
 ├── notebooks/               # Jupyter notebooks for data exploration and modeling
 ├── src/                     # Python scripts and utilities
 ├── outputs/                 # Plots, figures, intermediate files
-├── docs/                    # Requirements, diagrams, planning
+├── docs/                    # planning, UML diagrams and requirements
 ├── README.md                # Project description and instructions
 ├── .gitignore               # Files to ignore in version control
 ├── LICENSE                  # Project license (e.g. MIT or CC-BY)
 ├── CONTRIBUTING.md          # Contribution guidelines
 └── CONDUCT.md               # Contributor Code of Cond
+Snakefile                    # Main workflow file
 ```
 
 ## 🛰️ Data Sources
@@ -37,6 +38,15 @@ Sun Rain and Grain/
 Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## 🚀 Getting Started
+
+To run this project, make sure to have Snakemake and Python installed. This can install them via:
+
+```bash
+conda create -n crop-weather python=3.11 snakemake
+conda activate crop-weather
+
+To run the workflow:
+snakemake --cores 1
 
 Clone this repository and set up your environment:
 
