@@ -35,3 +35,17 @@ def main(input_files, output_file):
     combined.to_csv(output_file, index=False)
     print(f"Saved to: {output_file}")
 
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Parse and combine climate data files.")
+    parser.add_argument(
+        "-i", "--inputs", nargs='+', required=True,
+        help="List of input CSV files to process."
+    )
+    parser.add_argument(
+        "-o", "--output", required=True,
+        help="Output CSV file name."
+    )
+    args = parser.parse_args()
+
+    main(args.inputs, args.output)
