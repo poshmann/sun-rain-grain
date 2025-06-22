@@ -5,4 +5,11 @@ rule parse_climate:
         "results/parsed_climate.csv"
     shell:
         "python src/parse_climate.py 'data/raw/*.txt' {output}"
+rule parse_agriculture:
+    input:
+        "data/raw/Agricultural_data.csv"
+    output:
+        "results/agriculture_clean.csv"
+    script:
+        "src/parse_agriculture.py"
 
