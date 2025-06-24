@@ -1,3 +1,16 @@
+"""
+This script processes raw agricultural data for further analysis.
+It performs the following tasks:
+- Loads raw CSV data from 'data/raw/Agricultural_data.csv'.
+- Cleans column names (standardizes to lowercase, replaces spaces, removes special characters).
+- Removes rows with missing 'value' entries.
+- Filters the data to retain only 'area' and 'yield' measures.
+- Pivots the data from long to wide format, combining variable and measure as column names.
+- Saves the cleaned dataset to 'results/agriculture_clean.csv'.
+
+The output is prepared for use in downstream analysis such as correlation modeling or visualization.
+"""
+
 import pandas as pd
 import os
 
