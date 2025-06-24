@@ -1,3 +1,17 @@
+"""
+This script parses and combines multiple raw climate data CSV files into a single
+cleaned dataset. It performs the following steps for each input file:
+
+- Reads CSV files with semicolon separators.
+- Handles missing values encoded as '-999' or '-999.0'.
+- Drops the 'eor' column if present (a common end-of-record marker).
+- Removes rows with missing temperature (TMK) or rainfall (RSK) values.
+- Combines all input files into a single dataframe.
+- Saves the cleaned and merged dataset to the specified output CSV file.
+
+Usage (from the command line):
+    python parse_climate.py -i data/raw/file1.csv data/raw/file2.csv -o results/climate_clean.csv
+"""
 # src/parse_climate.py
 
 import pandas as pd
