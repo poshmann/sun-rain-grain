@@ -1,0 +1,56 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: Noveras-MacBook-Pro.local
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+all                   1
+merge_datasets        1
+parse_climate         1
+total                 3
+
+Select jobs to execute...
+Execute 1 jobs...
+[Sat Jun 28 10:39:58 2025]
+localrule parse_climate:
+    input: data/raw/Frankfurt_01424_19851101_20241231_.txt, data/raw/Tegel_00430_19630101_20210505.txt, data/raw/bremen_00691_18900101_20241231.txt, data/raw/hannover_02014_19360101_20241231.txt, data/raw/koeln_02667_19570701_20241231.txt, data/raw/leipzig_02932_19340101_20241231.txt, data/raw/munich_01262_19920517_20241231.txt, data/raw/potsdam_0398718930101_20241231.txt, data/raw/stuttgart_04931_19530101_20241231.txt
+    output: results/parsed_climate.csv
+    jobid: 2
+    reason: Missing output files: results/parsed_climate.csv; Set of input files has changed since last execution; Code has changed since last execution
+    resources: tmpdir=/var/folders/sl/l8b5xtqs101318y97f32zq9w0000gn/T
+[Sat Jun 28 10:40:00 2025]
+Finished jobid: 2 (Rule: parse_climate)
+1 of 3 steps (33%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Sat Jun 28 10:40:00 2025]
+localrule merge_datasets:
+    input: results/agriculture_clean.csv, results/parsed_climate.csv
+    output: results/agri_climate_merged.csv
+    jobid: 3
+    reason: Missing output files: results/agri_climate_merged.csv; Input files updated by another job: results/parsed_climate.csv
+    resources: tmpdir=/var/folders/sl/l8b5xtqs101318y97f32zq9w0000gn/T
+RuleException:
+CalledProcessError in file "/Volumes/learning/RSE/group/group-5-name-tbd-main/Snakefile", line 44:
+Command 'set -euo pipefail;  /Users/noveranasa/miniforge3/bin/python3.12 /Volumes/learning/RSE/group/group-5-name-tbd-main/.snakemake/scripts/tmpp3bvx618.merge_agri_climate.py' returned non-zero exit status 1.
+[Sat Jun 28 10:40:00 2025]
+Error in rule merge_datasets:
+    message: None
+    jobid: 3
+    input: results/agriculture_clean.csv, results/parsed_climate.csv
+    output: results/agri_climate_merged.csv
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Sat Jun 28 10:40:00 2025]
+Error in rule merge_datasets:
+    message: None
+    jobid: 3
+    input: results/agriculture_clean.csv, results/parsed_climate.csv
+    output: results/agri_climate_merged.csv
+Complete log(s): /Volumes/learning/RSE/group/group-5-name-tbd-main/.snakemake/log/2025-06-28T103958.020584.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

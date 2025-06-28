@@ -1,0 +1,58 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: Noveras-MacBook-Pro.local
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                  count
+-----------------  -------
+parse_agriculture        1
+parse_climate            1
+total                    2
+
+Select jobs to execute...
+Execute 1 jobs...
+[Sat Jun 28 10:24:50 2025]
+localrule parse_agriculture:
+    input: data/raw/Agricultural_data.csv
+    output: results/agriculture_clean.csv
+    jobid: 1
+    reason: Missing output files: results/agriculture_clean.csv
+    resources: tmpdir=/var/folders/sl/l8b5xtqs101318y97f32zq9w0000gn/T
+[Sat Jun 28 10:24:50 2025]
+Finished jobid: 1 (Rule: parse_agriculture)
+1 of 2 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Sat Jun 28 10:24:50 2025]
+localrule parse_climate:
+    output: results/parsed_climate.csv
+    jobid: 0
+    reason: Missing output files: results/parsed_climate.csv
+    resources: tmpdir=/var/folders/sl/l8b5xtqs101318y97f32zq9w0000gn/T
+RuleException:
+CalledProcessError in file "/Volumes/learning/RSE/group/group-5-name-tbd-main/Snakefile", line 29:
+Command 'set -euo pipefail;  python src/parse_climate.py 'data/raw/*.txt' results/parsed_climate.csv' returned non-zero exit status 2.
+[Sat Jun 28 10:24:51 2025]
+Error in rule parse_climate:
+    message: None
+    jobid: 0
+    output: results/parsed_climate.csv
+    shell:
+        python src/parse_climate.py 'data/raw/*.txt' results/parsed_climate.csv
+        (command exited with non-zero exit code)
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Sat Jun 28 10:24:51 2025]
+Error in rule parse_climate:
+    message: None
+    jobid: 0
+    output: results/parsed_climate.csv
+    shell:
+        python src/parse_climate.py 'data/raw/*.txt' results/parsed_climate.csv
+        (command exited with non-zero exit code)
+Complete log(s): /Volumes/learning/RSE/group/group-5-name-tbd-main/.snakemake/log/2025-06-28T102448.933162.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

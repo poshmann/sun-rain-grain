@@ -1,0 +1,31 @@
+# Data
+*.zip
+*.txt
+data/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.ipynb_checkpoints
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environments
+.env
+.venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Allow raw data and output folder structure to be tracked
+!data/
+!data/raw/
+!data/raw/**
+
+!outputs/
+
+
