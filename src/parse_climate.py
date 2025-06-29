@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 This script parses and combines multiple raw climate data CSV files into a single
 cleaned dataset. It performs the following steps for each input file:
@@ -10,19 +11,28 @@ cleaned dataset. It performs the following steps for each input file:
 - Saves the cleaned and merged dataset to the specified output CSV file.
 
 Usage (from the command line):
-    python parse_climate.py -i data/raw/file1.csv data/raw/file2.csv -o results/climate_clean.csv
+    python src/parse_climate.py -i data/raw/file1.csv data/raw/file2.csv -o outputs/climate_clean.csv
+
+Arguments:
+    -i, --inputs    List of input CSV files to process.
+    -o, --output    Output CSV file name (will be placed in outputs/ by default).
+
+Example:
+    python src/parse_climate.py \
+        -i data/raw/file1.csv data/raw/file2.csv \
+        -o outputs/climate_clean.csv
 """
 # src/parse_climate.py
 
+import os
 import pandas as pd
 import sys
-import glob
 
 def main(input_files, output_file):
     dfs = []
     for file in input_files:
         print(f"Reading {file}...")
-        
+
         # Step 1: Read the file
         df = pd.read_csv(
             file,
@@ -31,10 +41,10 @@ def main(input_files, output_file):
             na_values=['-999', '-999.0'],
             engine='python'
         )
-        
+
         # Step 2: Drop the 'eor' column if it exists
         df = df.drop(columns=["eor"], errors="ignore")
-        
+
         # Step 3: Drop rows missing temperature or rainfall
         df = df.dropna(subset=["TMK", "RSK"])
 
@@ -46,6 +56,12 @@ def main(input_files, output_file):
 
     combined = pd.concat(dfs, ignore_index=True)
     print(f"Combined shape: {combined.shape}")
+
+    # Ensure output directory exists
+    out_dir = os.path.dirname(output_file)
+    if out_dir and not os.path.isdir(out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+
     combined.to_csv(output_file, index=False)
     print(f"Saved to: {output_file}")
 
@@ -57,8 +73,8 @@ if __name__ == "__main__":
         help="List of input CSV files to process."
     )
     parser.add_argument(
-        "-o", "--output", required=True,
-        help="Output CSV file name."
+        "-o", "--output", default="outputs/climate_clean.csv",
+        help="Output CSV file name (default: outputs/climate_clean.csv)."
     )
     args = parser.parse_args()
 
