@@ -38,10 +38,7 @@ df_wide = df.pivot_table(
 df_wide.columns = [f"{var}_{measure}" for var, measure in df_wide.columns]
 df_wide = df_wide.reset_index()
 
-# === Create results/ folder if it doesn't exist ===
-os.makedirs("results", exist_ok=True)
-
 # === Save the output ===
-output_path = "results/agriculture_clean.csv"
+output_path = "outputs/agriculture_clean.csv"
 df_wide.to_csv(output_path, index=False)
 print(f"✅ Saved parsed agriculture data to {output_path}")
