@@ -35,3 +35,16 @@ rule merge_agriculture_climate:
         "outputs/agri_climate_merged.csv"
     script:
         "src/merge_agri_climate.py"
+
+# === RULE: Exploratory Data Analysis ===
+rule eda:
+    input:
+        merged="outputs/agri_climate_merged.csv",
+        script="src/eda_analysis.py"
+    output:
+        eda_dir=directory("outputs/eda")
+    shell:
+        """
+        python {input.script} -i {input.merged} -o {output.eda_dir}
+        """
+
