@@ -27,3 +27,11 @@ rule parse_climate:
         "results/parsed_climate.csv"
     shell:
         "python src/parse_climate.py 'data/raw/*.txt' {output}"
+rule merge_agriculture_climate:
+    input:
+        agri="outputs/agriculture_clean.csv",
+        climate="outputs/climate_clean.csv"
+    output:
+        "outputs/agri_climate_merged.csv"
+    script:
+        "src/merge_agri_climate.py"
