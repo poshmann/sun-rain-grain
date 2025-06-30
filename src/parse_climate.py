@@ -47,6 +47,11 @@ def main(input_files, output_file):
 
         # Step 3: Drop rows missing temperature or rainfall
         df = df.dropna(subset=["TMK", "RSK"])
+        # Step 4: Add year and rename columns to match merge expectations
+        df["year"] = df["MESS_DATUM"].astype(str).str[:4]
+	
+        df = df.rename(columns={"STATIONS_ID": "station_id"})
+
 
         dfs.append(df)
 
@@ -56,6 +61,10 @@ def main(input_files, output_file):
 
     combined = pd.concat(dfs, ignore_index=True)
     print(f"Combined shape: {combined.shape}")
+    
+    mapping = pd.read_csv("data/station_to_district.csv")
+    combined = combined.merge(mapping, on="station_id", how="left")
+
 
     # Ensure output directory exists
     out_dir = os.path.dirname(output_file)

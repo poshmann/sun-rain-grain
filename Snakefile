@@ -1,40 +1,56 @@
 # === CONFIG ===
-config = {
-    "climate_cities": []  # Add cities here if you want to re-run parse_climate
-}
+config = {}
 
 # === RULE: default target ===
 rule all:
     input:
-        "results/agriculture_clean.csv"
-        # Uncomment below if you want to re-enable climate parsing as part of full pipeline
-        # "results/parsed_climate.csv"
+        "outputs/agriculture_clean.csv",
+        "outputs/parsed_climate.csv",
+        "outputs/agri_climate_merged.csv",
+        "outputs/eda"
 
 # === RULE: Parse Agriculture Data ===
 rule parse_agriculture:
     input:
         "data/raw/Agricultural_data.csv"
     output:
-        "results/agriculture_clean.csv"
+        "outputs/agriculture_clean.csv"
     script:
         "src/parse_agriculture.py"
 
 # === RULE: Parse Climate Data ===
 rule parse_climate:
     input:
-        expand("data/raw/{city}.txt", city=config["climate_cities"])
+        expand("data/raw/{city}", city=[
+            "Frankfurt_01424_19851101_20241231_.txt",
+            "Tegel_00430_19630101_20210505.txt",
+            "bremen_00691_18900101_20241231.txt",
+            "hannover_02014_19360101_20241231.txt",
+            "koeln_02667_19570701_20241231.txt",
+            "leipzig_02932_19340101_20241231.txt",
+            "munich_01262_19920517_20241231.txt",
+            "potsdam_0398718930101_20241231.txt",
+            "stuttgart_04931_19530101_20241231.txt"
+        ])
     output:
-        "results/parsed_climate.csv"
+        "outputs/parsed_climate.csv"
     shell:
-        "python src/parse_climate.py 'data/raw/*.txt' {output}"
+        "python src/parse_climate.py -i {input} -o {output}"
+
+# === RULE: Merge Agriculture and Climate Data ===
 rule merge_agriculture_climate:
     input:
         agri="outputs/agriculture_clean.csv",
-        climate="outputs/climate_clean.csv"
+        climate="outputs/parsed_climate.csv"
     output:
         "outputs/agri_climate_merged.csv"
-    script:
-        "src/merge_agri_climate.py"
+    shell:
+        """
+        python src/merge_agri_climate.py \
+            -a {input.agri} \
+            -c {input.climate} \
+            -o {output}
+        """
 
 # === RULE: Exploratory Data Analysis ===
 rule eda:
@@ -42,9 +58,8 @@ rule eda:
         merged="outputs/agri_climate_merged.csv",
         script="src/eda_analysis.py"
     output:
-        eda_dir=directory("outputs/eda")
+        directory("outputs/eda")
     shell:
         """
-        python {input.script} -i {input.merged} -o {output.eda_dir}
+        python {input.script} -i {input.merged} -o {output}
         """
-
