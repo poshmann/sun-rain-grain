@@ -7,7 +7,7 @@ and produces:
 
   1. A correlation matrix (CSV + heatmap PNG)
   2. Time‐series plots of yield vs. temperature for each district
-  3. Scatterplots with regression lines: yield vs. temperature, precipitation, sunshine
+  3. Scatterplots with regression lines: yield vs. temperature, precipitation
   4. A heatmap of crop‐type yield shares over time
   5. OLS regression summaries (text files) of crop share ~ climate for each crop
   6. If present, planting/harvest day‐of‐year trend plots per district
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 from statsmodels.formula.api import ols
 
 def make_correlation(df, outdir):
-    cols = ['yield', 'TMK', 'RSK', 'SSO']
+    cols = ['grain_maize_yield', 'TMK', 'RSK']
     corr = df[cols].corr()
     corr.to_csv(os.path.join(outdir, 'correlation_matrix.csv'))
     plt.figure()
@@ -39,37 +39,52 @@ def make_correlation(df, outdir):
     plt.close()
 
 def make_time_series(df, outdir):
+    numeric_cols = [col for col in df.select_dtypes(include=np.number).columns if col != 'year']
     for district, sub in df.groupby('district'):
-        yearly = sub.groupby('year').mean().reset_index()
+        yearly = sub.groupby('year')[numeric_cols].mean().reset_index()
         plt.figure()
-        plt.plot(yearly['year'], yearly['yield'], label='Yield', marker='o')
+        plt.plot(yearly['year'], yearly['grain_maize_yield'], label='Grain Maize Yield', marker='o')
         plt.plot(yearly['year'], yearly['TMK'], label='Temp (TMK)', marker='x')
         plt.xlabel('Year')
-        plt.title(f'{district}: Yield & Temp Over Time')
+        plt.title(f'{district}: Grain Maize Yield & Temp Over Time')
         plt.legend()
         plt.tight_layout()
         fn = f"time_series_{district.replace(' ','_')}.png"
         plt.savefig(os.path.join(outdir, fn))
         plt.close()
 
+
+
 def make_scatterplots(df, outdir):
-    for var in ['TMK','RSK','SSO']:
+    if df.empty:
+        print("No data to plot scatterplots. Skipping.")
+        return
+    for var in ['TMK','RSK']:
+        # Drop rows with missing data in either column
+        sub = df[[var, 'grain_maize_yield']].dropna()
+        if sub.empty:
+            print(f"No data for scatterplot of {var}. Skipping.")
+            continue
         plt.figure()
-        plt.scatter(df[var], df['yield'], alpha=0.3)
-        # fit simple linear model
-        m, b = np.polyfit(df[var], df['yield'], 1)
-        xs = np.array([df[var].min(), df[var].max()])
+        plt.scatter(sub[var], sub['grain_maize_yield'], alpha=0.3)
+        # Fit simple linear model
+        m, b = np.polyfit(sub[var], sub['grain_maize_yield'], 1)
+        xs = np.array([sub[var].min(), sub[var].max()])
         plt.plot(xs, m*xs + b)
         plt.xlabel(var)
-        plt.ylabel('Yield')
-        plt.title(f'Yield vs. {var}')
+        plt.ylabel('Grain Maize Yield')
+        plt.title(f'Grain Maize Yield vs. {var}')
         plt.tight_layout()
         plt.savefig(os.path.join(outdir, f'scatter_yield_vs_{var}.png'))
         plt.close()
 
+
 def make_crop_share_heatmap(df, outdir):
-    total = df.groupby(['district','year'])['yield'].transform('sum')
-    df['yield_share'] = df['yield'] / total
+    total = df.groupby(['district','year'])['grain_maize_yield'].transform('sum')
+    df['yield_share'] = df['grain_maize_yield'] / total
+    # If you have no 'crop' column, skip this function or adjust accordingly.
+    if 'crop' not in df.columns:
+        return
     pivot = df.pivot_table(index='year', columns='crop', values='yield_share', aggfunc='mean').fillna(0)
     plt.figure()
     plt.imshow(pivot.values, aspect='auto', origin='lower')
@@ -82,8 +97,10 @@ def make_crop_share_heatmap(df, outdir):
     plt.close()
 
 def make_regressions(df, outdir):
+    if 'crop' not in df.columns:
+        return
     for crop, sub in df.groupby('crop'):
-        model = ols("yield_share ~ TMK + RSK + SSO", data=sub).fit()
+        model = ols("yield_share ~ TMK + RSK", data=sub).fit()
         with open(os.path.join(outdir, f"regression_{crop.replace(' ','_')}.txt"), 'w') as f:
             f.write(model.summary().as_text())
 
@@ -124,4 +141,3 @@ if __name__ == "__main__":
                         help="Directory to write all EDA plots and summaries")
     args = parser.parse_args()
     main(args.input, args.output)
-
