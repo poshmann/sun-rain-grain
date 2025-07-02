@@ -1,8 +1,6 @@
 # 🌾 Climate Impact on Agriculture in Germany (1980–2020)
 
-In this project, named **"Sun, Rain & Grain"**, we investigate the impact of seasonal rainfall and temperature on crop yields across different regions in Germany. Using weather data from the DWD Climate Data Center and agricultural production data, we built a reproducible Snakemake workflow to process, merge, and analyze the data. Our goal is to determine how seasonal climate variability influences agricultural output over time.
-
----
+In this project  named "Sun,Rain & Grain", we investigate the impact of seasonal rainfall and temperature on crop yields across different regions in Germany. Using weather data from the DWD Climate Data Center and agricultural production data, we build a reproducible Snakemake workflow to process, merge, and analyze the data. Our goal is to determine how seasonal climate variability influences agricultural output over time.
 
 ##  Project Idea
 
@@ -13,8 +11,6 @@ The goal is to explore how variables like temperature, precipitation, and sunshi
 - Potential shifts in planting/harvesting patterns  
 
 We combine long-term climate data from major DWD stations (1980–2020) with crop yield data aggregated at the district level (1979–2021). The analysis includes exploratory data analysis, correlation modeling, and climate-agriculture interaction studies.
-
----
 
 ##  Updated work
 
