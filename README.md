@@ -86,6 +86,8 @@ To run this project, make sure to have Snakemake and Python installed. You can i
 conda create -n crop-weather python=3.11 snakemake
 conda activate crop-weather
 
+```
+
 ##  How to Contribute
 
 - Please read the [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to contribute to this project.  
