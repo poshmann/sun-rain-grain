@@ -55,6 +55,12 @@ def main():
     except Exception:
         logging.exception("Error reading input CSVs")
         sys.exit(1)
+        
+    # Ensure 'district' columns are strings for merging
+    agri["district"] = agri["district"].astype(str)
+    climate["district"] = climate["district"].astype(str)
+
+
 
     # Validate keys
     keys = {'district', 'year'}

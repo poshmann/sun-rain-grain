@@ -2,7 +2,7 @@
 
 In this project  named "Sun,Rain & Grain", we investigate the impact of seasonal rainfall and temperature on crop yields across different regions in Germany. Using weather data from the DWD Climate Data Center and agricultural production data, we build a reproducible Snakemake workflow to process, merge, and analyze the data. Our goal is to determine how seasonal climate variability influences agricultural output over time.
 
-## 🎯 Project Idea
+##  Project Idea
 
 The goal is to explore how variables like temperature, precipitation, and sunshine duration impact:
 
@@ -10,34 +10,76 @@ The goal is to explore how variables like temperature, precipitation, and sunshi
 - The distribution of crop types  
 - Potential shifts in planting/harvesting patterns  
 
-We will combine long-term climate data from major DWD stations (1980–2020) with crop yield data aggregated at the district level (1979–2021). The analysis includes exploratory data analysis, correlation modeling, and climate-agriculture interaction studies.
+We combine long-term climate data from major DWD stations (1980–2020) with crop yield data aggregated at the district level (1979–2021). The analysis includes exploratory data analysis, correlation modeling, and climate-agriculture interaction studies.
 
-## 📁 Repository Structure
+##  Updated work
+
+- Climate data is now **joined by district and year**, using a station-to-district mapping table.
+- Merged dataset includes ~60,000 records covering multiple regions and years.
+- EDA visualizations are generated on all merged rows, including:
+  - Correlation matrix of climate variables and yields
+  - Time series plots per district
+  - Scatterplots of yields vs. temperature and precipitation
+- Snakemake workflow has been refined for reproducibility and clean outputs.
+
+---
+
+##  Repository Structure
 
 ```text
-Sun Rain and Grain/
-├── data/
-│   └── raw/                 # Raw climate data (.txt) from DWD and crop data from Thünen
-├── notebooks/               # Jupyter notebooks for data exploration and modeling
-├── src/                     # Python scripts and utilities
-├── outputs/                 # Plots, figures, intermediate files
-├── docs/                    # planning, UML diagrams and requirements
-├── README.md                # Project description and instructions
-├── .gitignore               # Files to ignore in version control
-├── LICENSE                  # Project license (e.g. MIT or CC-BY)
-├── CONTRIBUTING.md          # Contribution guidelines
-└── CONDUCT.md               # Contributor Code of Cond
-Snakefile                    # Main workflow file
-```
+.
+├── CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── README.md
+├── Snakefile
+├── config
+│   └── config.yaml
+├── data
+│   ├── raw
+│   │   ├── Agricultural_data.csv
+│   │   ├── Frankfurt_01424_19851101_20241231_.txt
+│   │   ├── Tegel_00430_19630101_20210505.txt
+│   │   ├── bremen_00691_18900101_20241231.txt
+│   │   ├── hannover_02014_19360101_20241231.txt
+│   │   ├── koeln_02667_19570701_20241231.txt
+│   │   ├── leipzig_02932_19340101_20241231.txt
+│   │   ├── munich_01262_19920517_20241231.txt
+│   │   ├── potsdam_0398718930101_20241231.txt
+│   │   └── stuttgart_04931_19530101_20241231.txt
+│   └── station_to_district.csv
+├── docs
+│   ├── Project5.drawio
+│   └── requirements.md
+├── notebooks
+├── outputs
+│   ├── agri_climate_merged.csv
+│   ├── agriculture_clean.csv
+│   ├── eda
+│   │   ├── correlation_matrix.csv
+│   │   ├── correlation_matrix.png
+│   │   ├── scatter_yield_vs_RSK.png
+│   │   ├── scatter_yield_vs_TMK.png
+│   │   ├── time_series_Flensburg,_kreisfreie_Stadt.png
+│   │   ├── time_series_Köln,_kreisfreie_Stadt.png
+│   │   ├── time_series_Leipzig,_kreisfreie_Stadt.png
+│   │   └── time_series_Potsdam,_kreisfreie_Stadt.png
+│   └── parsed_climate.csv
+└── src
+    ├── eda_analysis.py
+    ├── merge_agri_climate.py
+    ├── parse_agriculture.py
+    └── parse_climate.py
 
-## 🛰️ Data Sources
+
+##  Data Sources
 
 - **Climate Data**: [DWD Climate Data Center](https://opendata.dwd.de/climate_environment/CDC/)
 - **Agricultural Data**: [Thünen Institute](https://doi.org/10.3220/DATA20231117103252-0)
 
 Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## 🚀 Getting Started
+##  Getting Started
 
 To run this project, make sure to have Snakemake and Python installed. This can install them via:
 
@@ -55,12 +97,12 @@ git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
 cd group-5-name-tbd
 ```
 
-## 💡 How to Contribute
+##  How to Contribute
 
 - Please read the [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to contribute to this project.  
 - See our [CODE OF CONDUCT](./CONDUCT.md) for expected behavior in this project.
 
-## ✨ Example: Load Climate Data (Pandas)
+##  Example: Load Climate Data (Pandas)
 
 ```python
 import pandas as pd
@@ -75,7 +117,7 @@ df[['TMK', 'RSK', 'SDK']].describe()
 This project is licensed under the MIT License (see \`LICENSE\`).  
 The datasets are reused under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/), crediting DWD and Thünen Institute.
 
-## 🙋 Group 5: Sun Rain and Grain (Research Software Engineering)
+## 🙋🙋🙋 Group 5: Sun Rain and Grain (Research Software Engineering)
 
 - Poshan Khanal  
 - Qazi Novera Tansue Nasa  
