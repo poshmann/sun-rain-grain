@@ -23,8 +23,7 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
 - Snakemake workflow has been refined for reproducibility and clean outputs.
 
 ---
-
-##  Repository Structure
+## 📁 Repository Structure
 
 ```text
 .
@@ -70,32 +69,22 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
     ├── merge_agri_climate.py
     ├── parse_agriculture.py
     └── parse_climate.py
+```  <!-- ✅ this closes the code block correctly -->
 
-
-##  Data Sources
+## 📡 Data Sources
 
 - **Climate Data**: [DWD Climate Data Center](https://opendata.dwd.de/climate_environment/CDC/)
 - **Agricultural Data**: [Thünen Institute](https://doi.org/10.3220/DATA20231117103252-0)
 
 Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-##  Getting Started
+## 🚀 Getting Started
 
-To run this project, make sure to have Snakemake and Python installed. This can install them via:
+To run this project, make sure to have Snakemake and Python installed. You can install them via:
 
 ```bash
 conda create -n crop-weather python=3.11 snakemake
 conda activate crop-weather
-
-To run the workflow:
-snakemake --cores 1
-
-Clone this repository and set up your environment:
-
-```bash
-git clone https://gitup.uni-potsdam.de/khanal/group-5-name-tbd.git
-cd group-5-name-tbd
-```
 
 ##  How to Contribute
 
