@@ -80,12 +80,24 @@ Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/license
 
 ## Getting Started
 
-To run this project, make sure to have Snakemake and Python installed. You can install them via:
+- To run this project, make sure to have Snakemake and Python installed. You can install them via:
 
 ```bash
 conda create -n crop-weather python=3.11 snakemake
 conda activate crop-weather
+```
 
+- Clone this repository and set up your environment:
+
+```bash
+git clone https://gitup.uni-potsdam.de/khanal/sun-rain-grain.git
+cd sun-rain-grain
+```
+
+- To run the workflow:
+
+```bash
+snakemake --cores 1
 ```
 
 ##  How to Contribute
