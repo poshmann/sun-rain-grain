@@ -31,6 +31,7 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
 ├── CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── CITATION.cff
 ├── README.md
 ├── Snakefile
 ├── config
@@ -100,11 +101,27 @@ git clone https://gitup.uni-potsdam.de/khanal/sun-rain-grain.git
 cd sun-rain-grain
 ```
 
-- To run the workflow:
+## To run the workflow:
 
 ```bash
 snakemake --cores 1
 ```
+
+This workflow:
+- Cleans and preprocesses climate and yield data
+- Merges datasets on spatial and temporal dimensions
+- Performs exploratory and statistical analysis
+- Outputs visualizations and model results to the `Outputs/eda` directory
+
+## test
+-If tests are implemented, run them using:
+
+```bash
+pytest tests/
+```
+Ensure all modules behave as expected before executing the full workflow.
+
+
 
 ##  How to Contribute
 
@@ -120,6 +137,10 @@ df = pd.read_csv("data/raw/kl_Potsdam.txt", sep=";", skiprows=1)
 df['MESS_DATUM'] = pd.to_datetime(df['MESS_DATUM'], format='%Y%m%d')
 df[['TMK', 'RSK', 'SDK']].describe()
 ```
+
+## 📄 Citation
+
+If you use this workflow or any part of this project, please cite it using the metadata in the [`CITATION.cff`](CITATION.cff) file.
 
 ## 📄 License
 
