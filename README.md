@@ -27,6 +27,7 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
 
 ```text
 .
+├── requirement.txt
 ├── CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -85,6 +86,11 @@ Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/license
 ```bash
 conda create -n crop-weather python=3.11 snakemake
 conda activate crop-weather
+```
+To install the required dependencies, run:
+
+```bash
+pip install -r requirement.txt
 ```
 
 - Clone this repository and set up your environment:
