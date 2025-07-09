@@ -1,94 +1,59 @@
 #!/usr/bin/env python3
-"""
-Merge agriculture & climate datasets.
 
-This script loads two cleaned CSV files (agriculture and climate), merges
-them on the 'district' and 'year' columns using the specified join type,
-and writes the result out to a new CSV.
-
-Usage:
-    python merge_datasets.py [-a AGRI] [-c CLIMATE] [-o OUTPUT] [--how {inner,left,right,outer}]
-
-Options:
-    -a, --agri       Path to agriculture CSV file.
-                     Default: outputs/agriculture_clean.csv
-    -c, --climate    Path to climate CSV file.
-                     Default: outputs/climate_clean.csv
-    -o, --output     Path to write merged CSV.
-                     Default: outputs/agri_climate_merged.csv
-    --how            Type of merge join: inner, left, right, or outer.
-                     Default: inner
-
-Example:
-    python merge_datasets.py \
-        --agri data/agri.csv \
-        --climate data/climate.csv \
-        --output data/merged.csv \
-        --how outer
-"""
-import argparse, os, sys, logging
 import pandas as pd
+import argparse
+import logging
+import os
 
-def parse_args():
-    parser = argparse.ArgumentParser(
-        description="Merge agriculture & climate datasets"
-    )
-    parser.add_argument("-a", "--agri", default="outputs/agriculture_clean.csv")
-    parser.add_argument("-c", "--climate", default="outputs/climate_clean.csv")
-    parser.add_argument("-o", "--output", default="outputs/agri_climate_merged.csv")
-    parser.add_argument("--how", choices=['inner','left','right','outer'], default='inner')
-    return parser.parse_args()
+
+def merge_data(agri_path, climate_path):
+    """Merge agricultural and climate datasets on common keys."""
+    try:
+        agri = pd.read_csv(agri_path)
+        climate = pd.read_csv(climate_path)
+
+        # Example merge strategy — adjust to match your actual keys
+        merged = pd.merge(
+            agri,
+            climate,
+            how="inner",
+            on=["year", "city"],
+            suffixes=("_agri", "_climate")
+        )
+        return merged
+
+    except Exception as e:
+        logging.error(f"Error during merge: {e}")
+        raise
+
+
+def save_merged_data(df, output_path):
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    df.to_csv(output_path, index=False)
+
 
 def main():
-    args = parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    parser = argparse.ArgumentParser(
+        description="Merge agriculture and climate datasets"
+    )
+    parser.add_argument("-a", "--agriculture", required=True, help="Agriculture CSV")
+    parser.add_argument("-c", "--climate", required=True, help="Climate CSV")
+    parser.add_argument("-o", "--output", required=True, help="Output CSV file")
+    args = parser.parse_args()
 
-    # Check files exist
-    for label, path in (("agriculture", args.agri), ("climate", args.climate)):
-        if not os.path.isfile(path):
-            logging.error("%s file not found: %s", label, path)
-            sys.exit(1)
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+    )
 
-    try:
-        agri = pd.read_csv(args.agri)
-        climate = pd.read_csv(args.climate)
-    except Exception:
-        logging.exception("Error reading input CSVs")
-        sys.exit(1)
-        
-    # Ensure 'district' columns are strings for merging
-    agri["district"] = agri["district"].astype(str)
-    climate["district"] = climate["district"].astype(str)
+    logging.info("Merging datasets...")
+    merged_df = merge_data(args.agriculture, args.climate)
 
+    logging.info(f"Saving merged data to {args.output}")
+    save_merged_data(merged_df, args.output)
 
+    logging.info("Merge completed successfully.")
 
-    # Validate keys
-    keys = {'district', 'year'}
-    for df, name in ((agri, "agriculture"), (climate, "climate")):
-        missing = keys - set(df.columns)
-        if missing:
-            logging.error("Missing columns in %s dataset: %s", name, missing)
-            sys.exit(1)
-
-    # Report sizes
-    logging.info("Rows in agriculture: %d", len(agri))
-    logging.info("Rows in climate: %d", len(climate))
-
-    try:
-        merged = pd.merge(agri, climate, on=list(keys), how=args.how)
-    except Exception:
-        logging.exception("Merge failed")
-        sys.exit(1)
-
-    logging.info("Merged rows: %d", len(merged))
-
-    try:
-        os.makedirs(os.path.dirname(args.output), exist_ok=True)
-        merged.to_csv(args.output, index=False)
-        logging.info("Saved merged file to %s", args.output)
-    except Exception:
-        logging.exception("Failed to save merged CSV")
-        sys.exit(1)
 
 if __name__ == "__main__":
     main()
+
