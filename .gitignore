@@ -28,4 +28,24 @@ Thumbs.db
 
 !outputs/
 
+# IDEs and editor history
+.Rhistory
+.Rproj.user/
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter & Python
+.ipynb_checkpoints/
+
+# macOS system files
+.DS_Store
+
+# Snakemake logs and hidden directories
+.snakemake/
+
+
 
