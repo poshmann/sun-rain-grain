@@ -71,6 +71,9 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
     ├── merge_agri_climate.py
     ├── parse_agriculture.py
     └── parse_climate.py
+    ├── climate_clustering.py
+    └── model_analysis.py
+
 ```
 
 ## Data Sources
@@ -80,18 +83,23 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
 
 Both datasets are licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Getting Started
+## Requirements
 
-- To run this project, make sure to have Snakemake and Python installed. You can install them via:
+- Python 3.11+
+- Snakemake
+- See `requirements.txt` for full list
+
+Install via pip:
 
 ```bash
-conda create -n crop-weather python=3.11 snakemake
-conda activate crop-weather
+pip install -r requirements.txt
 ```
-To install the required dependencies, run:
+
+Or using Conda:
 
 ```bash
-pip install -r requirement.txt
+conda create -n sun-rain-grain --file requirements.txt
+conda activate sun-rain-grain
 ```
 
 - Clone this repository and set up your environment:
@@ -101,27 +109,65 @@ git clone https://gitup.uni-potsdam.de/khanal/sun-rain-grain.git
 cd sun-rain-grain
 ```
 
-## To run the workflow:
+## How to Run the Workflow
+
+1. **Clone the repo**
+
+```bash
+git clone https://gitup.uni-potsdam.de/khanal/sun-rain-grain.git
+cd sun-rain-grain
+```
+
+2. **Activate environment** (if using conda)
+
+```bash
+conda activate sun-rain-grain
+```
+
+3. **Execute full workflow**
 
 ```bash
 snakemake --cores 1
 ```
 
-This workflow:
-- Cleans and preprocesses climate and yield data
-- Merges datasets on spatial and temporal dimensions
-- Performs exploratory and statistical analysis
-- Outputs visualizations and model results to the `Outputs/eda` directory
+Or run a specific rule:
 
-## test
--If tests are implemented, run them using:
+```bash
+snakemake outputs/agri_climate_merged.csv
+```
+
+## 🔍 What the Workflow Does
+
+| Step                  | Script                   | Output Description                                |
+|-----------------------|--------------------------|---------------------------------------------------|
+| Parse agriculture     | `parse_agriculture.py`   | Cleaned maize yield data                          |
+| Parse DWD climate     | `parse_climate.py`       | District-wise average climate (TMK, RSK)          |
+| Merge datasets        | `merge_agri_climate.py`  | Joined dataset on district and year               |
+| Exploratory Analysis  | `eda_analysis.py`        | Correlations, scatter plots, time series          |
+| Modeling              | `model_analysis.py`      | Linear/polynomial regression + lagged predictors  |
+| Clustering            | `climate_clustering.py`  | KMeans-based district groupings                   |
+
+---
+
+## 📊 Outputs
+
+- Correlation matrices (with and without lag)
+- Time series and scatter plots for climate vs. yield
+- Lagged regression summary
+- Polynomial fits and prediction plots
+- KMeans clustering visualization
+
+---
+
+## 🧪 Tests
+
+If tests are implemented:
 
 ```bash
 pytest tests/
 ```
-Ensure all modules behave as expected before executing the full workflow.
 
-
+---
 
 ##  How to Contribute
 
