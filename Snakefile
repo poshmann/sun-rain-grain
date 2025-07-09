@@ -1,19 +1,20 @@
-# Snakefile
+# === CONFIG ===
+configfile: "config/config.yaml"
 
-configfile: "config.yaml"
-
-CITIES = config["cities"]
-
+# === RULE: default target ===
 rule all:
     input:
         "outputs/agriculture_clean.csv",
         "outputs/parsed_climate.csv",
         "outputs/agri_climate_merged.csv",
-        directory("outputs/eda"),
-        "outputs/results/model_summary.txt",
+        "outputs/results/model_summary_interaction.txt",
+        "outputs/results/actual_vs_predicted_yield_interaction.png",
+        "outputs/results/residuals_vs_fitted.png",
+        "outputs/results/poly_fit_yield_vs_TMK.png",
+        "outputs/results/poly_fit_yield_vs_RSK.png",
         "outputs/results/city_climate_clusters.png"
 
-# === RULE: Parse Agriculture ===
+# === RULE: Parse Agriculture Data ===
 rule parse_agriculture:
     input:
         "data/raw/Agricultural_data.csv"
@@ -22,7 +23,7 @@ rule parse_agriculture:
     shell:
         "python src/parse_agriculture.py -i {input} -o {output}"
 
-# === RULE: Parse Climate ===
+# === RULE: Parse Climate Data ===
 rule parse_climate:
     input:
         expand("data/raw/{city}", city=[
@@ -41,7 +42,7 @@ rule parse_climate:
     shell:
         "python src/parse_climate.py -i {input} -o {output}"
 
-# === RULE: Merge Datasets ===
+# === RULE: Merge Agriculture and Climate Data ===
 rule merge_agriculture_climate:
     input:
         agri="outputs/agriculture_clean.csv",
@@ -56,34 +57,24 @@ rule merge_agriculture_climate:
             -o {output}
         """
 
-# === RULE: Exploratory Data Analysis ===
-rule eda:
-    input:
-        merged="outputs/agri_climate_merged.csv"
-    output:
-        directory("outputs/eda")
-    shell:
-        "python src/eda_analysis.py -i {input.merged} -o {output}"
-
-# === RULE: Model Analysis ===
+# === RULE: Model Analysis (with interaction + residuals) ===
 rule model_analysis:
     input:
-        merged="outputs/agri_climate_merged.csv"
+        "outputs/agri_climate_merged.csv"
     output:
-        summary="outputs/results/model_summary.txt"
-    params:
-        outdir="outputs/results"
+        "outputs/results/model_summary_interaction.txt",
+        "outputs/results/actual_vs_predicted_yield_interaction.png",
+        "outputs/results/residuals_vs_fitted.png",
+        "outputs/results/poly_fit_yield_vs_TMK.png",
+        "outputs/results/poly_fit_yield_vs_RSK.png"
     shell:
-        "python src/model_analysis.py -i {input.merged} -o {params.outdir}"
+        "python src/model_analysis.py -i {input} -o outputs/results"
 
 # === RULE: Climate Clustering ===
 rule climate_clustering:
     input:
-        merged="outputs/agri_climate_merged.csv"
+        "outputs/agri_climate_merged.csv"
     output:
-        clusters="outputs/results/city_climate_clusters.png"
-    params:
-        outdir="outputs/results"
+        "outputs/results/city_climate_clusters.png"
     shell:
-        "python src/climate_clustering.py -i {input.merged} -o {params.outdir}"
-
+        "python src/climate_clustering.py -i {input} -o outputs/results"
