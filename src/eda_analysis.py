@@ -8,20 +8,29 @@ import os
 import logging
 
 
-def correlation_matrix(df, output_dir):
+def add_lag_features(df):
+    """Add lagged TMK and RSK values per city."""
+    df = df.sort_values(by=["city", "year"])
+    df["TMK_lag1"] = df.groupby("city")["TMK"].shift(1)
+    df["RSK_lag1"] = df.groupby("city")["RSK"].shift(1)
+    return df.dropna(subset=["TMK_lag1", "RSK_lag1"])
+
+
+def correlation_matrix(df, output_dir, label=""):
     """Plot and save the correlation matrix."""
     corr = df.corr(numeric_only=True)
     plt.figure(figsize=(8, 6))
     sns.heatmap(corr, annot=True, cmap="coolwarm", fmt=".2f")
-    plt.title("Correlation Matrix")
+    plt.title(f"Correlation Matrix {label}")
     plt.tight_layout()
-    plt.savefig(os.path.join(output_dir, "correlation_matrix.png"))
+    filename = f"correlation_matrix{label}.png".replace(" ", "_")
+    plt.savefig(os.path.join(output_dir, filename))
     plt.close()
-    logging.info("Saved correlation matrix plot.")
+    logging.info(f"Saved correlation matrix: {filename}")
 
 
 def scatter_plot(df, x_var, y_var, output_dir):
-    """Create a scatterplot of two variables."""
+    """Create a scatterplot with regression line."""
     plt.figure(figsize=(6, 4))
     sns.scatterplot(data=df, x=x_var, y=y_var)
     sns.regplot(data=df, x=x_var, y=y_var, scatter=False, color="red")
@@ -34,7 +43,7 @@ def scatter_plot(df, x_var, y_var, output_dir):
 
 
 def time_series_plot(df, group_col, value_col, output_dir):
-    """Plot time series per city for a given value."""
+    """Plot a time series per group (e.g. city)."""
     plt.figure(figsize=(8, 4))
     sns.lineplot(data=df, x="year", y=value_col, hue=group_col, marker="o")
     plt.title(f"{value_col} over time by {group_col}")
@@ -60,13 +69,25 @@ def main():
 
     df = pd.read_csv(args.input)
 
-    logging.info("Generating correlation matrix...")
-    correlation_matrix(df, args.output)
+    # Original correlation matrix
+    logging.info("Generating original correlation matrix...")
+    correlation_matrix(df, args.output, label="(no lag)")
 
+    # Lag features
+    logging.info("Adding lagged TMK and RSK...")
+    df_lagged = add_lag_features(df)
+
+    logging.info("Generating correlation matrix with lagged variables...")
+    correlation_matrix(df_lagged, args.output, label="(with lag)")
+
+    # Scatter plots
     logging.info("Generating scatter plots...")
     scatter_plot(df, x_var="TMK", y_var="yield", output_dir=args.output)
     scatter_plot(df, x_var="RSK", y_var="yield", output_dir=args.output)
+    scatter_plot(df_lagged, x_var="TMK_lag1", y_var="yield", output_dir=args.output)
+    scatter_plot(df_lagged, x_var="RSK_lag1", y_var="yield", output_dir=args.output)
 
+    # Time series plots
     logging.info("Generating time series plots...")
     time_series_plot(df, group_col="city", value_col="yield", output_dir=args.output)
     time_series_plot(df, group_col="city", value_col="TMK", output_dir=args.output)
