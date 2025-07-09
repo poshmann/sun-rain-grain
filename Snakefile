@@ -1,15 +1,16 @@
-# === CONFIG ===
-config = {}
+# Snakefile
 
-# === RULE: default target ===
+configfile: "config.yaml"
+
+# ========== RULE: Default Target ==========
 rule all:
     input:
         "outputs/agriculture_clean.csv",
         "outputs/parsed_climate.csv",
         "outputs/agri_climate_merged.csv",
-        "outputs/eda"
+        directory("outputs/eda")
 
-# === RULE: Parse Agriculture Data ===
+# ========== RULE: Parse Agriculture Data ==========
 rule parse_agriculture:
     input:
         "data/raw/Agricultural_data.csv"
@@ -18,7 +19,7 @@ rule parse_agriculture:
     script:
         "src/parse_agriculture.py"
 
-# === RULE: Parse Climate Data ===
+# ========== RULE: Parse Climate Data ==========
 rule parse_climate:
     input:
         expand("data/raw/{city}", city=[
@@ -37,7 +38,7 @@ rule parse_climate:
     shell:
         "python src/parse_climate.py -i {input} -o {output}"
 
-# === RULE: Merge Agriculture and Climate Data ===
+# ========== RULE: Merge Agriculture and Climate Data ==========
 rule merge_agriculture_climate:
     input:
         agri="outputs/agriculture_clean.csv",
@@ -52,14 +53,12 @@ rule merge_agriculture_climate:
             -o {output}
         """
 
-# === RULE: Exploratory Data Analysis ===
+# ========== RULE: Exploratory Data Analysis ==========
 rule eda:
     input:
-        merged="outputs/agri_climate_merged.csv",
-        script="src/eda_analysis.py"
+        merged="outputs/agri_climate_merged.csv"
     output:
         directory("outputs/eda")
     shell:
-        """
-        python {input.script} -i {input.merged} -o {output}
-        """
+        "python src/eda_analysis.py -i {input.merged} -o {output}"
+
