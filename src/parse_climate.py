@@ -1,90 +1,66 @@
 #!/usr/bin/env python3
-"""
-This script parses and combines multiple raw climate data CSV files into a single
-cleaned dataset. It performs the following steps for each input file:
 
-- Reads CSV files with semicolon separators.
-- Handles missing values encoded as '-999' or '-999.0'.
-- Drops the 'eor' column if present (a common end-of-record marker).
-- Removes rows with missing temperature (TMK) or rainfall (RSK) values.
-- Combines all input files into a single dataframe.
-- Saves the cleaned and merged dataset to the specified output CSV file.
-
-Usage (from the command line):
-    python src/parse_climate.py -i data/raw/file1.csv data/raw/file2.csv -o outputs/climate_clean.csv
-
-Arguments:
-    -i, --inputs    List of input CSV files to process.
-    -o, --output    Output CSV file name (will be placed in outputs/ by default).
-
-Example:
-    python src/parse_climate.py \
-        -i data/raw/file1.csv data/raw/file2.csv \
-        -o outputs/climate_clean.csv
-"""
-# src/parse_climate.py
-
-import os
 import pandas as pd
-import sys
-
-def main(input_files, output_file):
-    dfs = []
-    for file in input_files:
-        print(f"Reading {file}...")
-
-        # Step 1: Read the file
-        df = pd.read_csv(
-            file,
-            sep=';',
-            skipinitialspace=True,
-            na_values=['-999', '-999.0'],
-            engine='python'
-        )
-
-        # Step 2: Drop the 'eor' column if it exists
-        df = df.drop(columns=["eor"], errors="ignore")
-
-        # Step 3: Drop rows missing temperature or rainfall
-        df = df.dropna(subset=["TMK", "RSK"])
-        # Step 4: Add year and rename columns to match merge expectations
-        df["year"] = df["MESS_DATUM"].astype(str).str[:4]
-	
-        df = df.rename(columns={"STATIONS_ID": "station_id"})
+import argparse
+import logging
+import os
 
 
-        dfs.append(df)
+def parse_single_file(filepath):
+    """Parse one climate data file and return a cleaned DataFrame."""
+    try:
+        df = pd.read_csv(filepath, sep=";", comment="%", skiprows=1)
+        df.columns = df.columns.str.strip()
+        df["city"] = os.path.basename(filepath).split("_")[0].capitalize()
+        return df
+    except Exception as e:
+        logging.warning(f"Failed to parse {filepath}: {e}")
+        return None
 
-    if not dfs:
-        print("No dataframes to merge. Exiting.")
-        return
 
-    combined = pd.concat(dfs, ignore_index=True)
-    print(f"Combined shape: {combined.shape}")
+def combine_climate_data(file_list):
+    all_data = []
+    for f in file_list:
+        df = parse_single_file(f)
+        if df is not None:
+            all_data.append(df)
+
+    if not all_data:
+        raise ValueError("No valid climate data files were parsed.")
     
-    mapping = pd.read_csv("data/station_to_district.csv")
-    combined = combined.merge(mapping, on="station_id", how="left")
+    return pd.concat(all_data, ignore_index=True)
 
 
-    # Ensure output directory exists
-    out_dir = os.path.dirname(output_file)
-    if out_dir and not os.path.isdir(out_dir):
-        os.makedirs(out_dir, exist_ok=True)
+def save_parsed_data(df, output_path):
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    df.to_csv(output_path, index=False)
 
-    combined.to_csv(output_file, index=False)
-    print(f"Saved to: {output_file}")
 
-if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser(description="Parse and combine climate data files.")
-    parser.add_argument(
-        "-i", "--inputs", nargs='+', required=True,
-        help="List of input CSV files to process."
+def main():
+    parser = argparse.ArgumentParser(
+        description="Parse and merge multiple raw climate data files"
     )
     parser.add_argument(
-        "-o", "--output", default="outputs/climate_clean.csv",
-        help="Output CSV file name (default: outputs/climate_clean.csv)."
+        "-i", "--input", nargs="+", required=True, help="Input climate file(s)"
+    )
+    parser.add_argument(
+        "-o", "--output", required=True, help="Output combined CSV file"
     )
     args = parser.parse_args()
 
-    main(args.inputs, args.output)
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+    logging.info(f"Parsing {len(args.input)} input climate files...")
+    combined_df = combine_climate_data(args.input)
+
+    logging.info(f"Saving combined data to {args.output}")
+    save_parsed_data(combined_df, args.output)
+
+    logging.info("Climate parsing completed successfully.")
+
+
+if __name__ == "__main__":
+    main()
+
