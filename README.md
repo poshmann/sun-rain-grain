@@ -156,6 +156,7 @@ snakemake outputs/agri_climate_merged.csv
 - Lagged regression summary
 - Polynomial fits and prediction plots
 - KMeans clustering visualization
+- Outputs visualizations and model results to the `outputs/results` directory
 
 ---
 
