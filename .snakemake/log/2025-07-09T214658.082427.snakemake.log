@@ -1,0 +1,62 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: MBP-LX66LM2L2Y
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+all                       1
+climate_clustering        1
+model_analysis            1
+total                     3
+
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Jul  9 21:46:58 2025]
+localrule model_analysis:
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/model_summary.txt
+    jobid: 5
+    reason: Missing output files: outputs/results/model_summary.txt
+    resources: tmpdir=/var/folders/kr/kv60yz950k3fpmr0v4lq3c100000gn/T
+Select jobs to execute...
+[Wed Jul  9 21:46:59 2025]
+Finished jobid: 5 (Rule: model_analysis)
+1 of 3 steps (33%) done
+Execute 1 jobs...
+[Wed Jul  9 21:46:59 2025]
+localrule climate_clustering:
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/city_climate_clusters.png
+    jobid: 6
+    reason: Missing output files: outputs/results/city_climate_clusters.png
+    resources: tmpdir=/var/folders/kr/kv60yz950k3fpmr0v4lq3c100000gn/T
+RuleException:
+CalledProcessError in file "/Users/rozsurmiz/Desktop/sun-rain-grain/Snakefile", line 88:
+Command 'set -euo pipefail;  python src/climate_clustering.py -i outputs/agri_climate_merged.csv -o outputs/results' returned non-zero exit status 1.
+[Wed Jul  9 21:47:00 2025]
+Error in rule climate_clustering:
+    message: None
+    jobid: 6
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/city_climate_clusters.png
+    shell:
+        python src/climate_clustering.py -i outputs/agri_climate_merged.csv -o outputs/results
+        (command exited with non-zero exit code)
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Wed Jul  9 21:47:00 2025]
+Error in rule climate_clustering:
+    message: None
+    jobid: 6
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/city_climate_clusters.png
+    shell:
+        python src/climate_clustering.py -i outputs/agri_climate_merged.csv -o outputs/results
+        (command exited with non-zero exit code)
+Complete log(s): /Users/rozsurmiz/Desktop/sun-rain-grain/.snakemake/log/2025-07-09T214658.082427.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

@@ -11,9 +11,12 @@ import seaborn as sns
 import numpy as np
 from numpy.polynomial.polynomial import Polynomial
 
+# Use Q() to escape reserved words like 'yield'
+from patsy import dmatrix, EvalFactor
+
 
 def add_lag_features(df):
-    """Add TMK and RSK lagged by one year per city."""
+    """Add TMK and RSK lagged by one year per district."""
     df = df.sort_values(by=["city", "year"])
     df["TMK_lag1"] = df.groupby("city")["TMK"].shift(1)
     df["RSK_lag1"] = df.groupby("city")["RSK"].shift(1)
@@ -22,8 +25,9 @@ def add_lag_features(df):
 
 
 def fit_model(df):
-    """Fit a multiple linear regression model with lagged predictors."""
-    model = smf.ols("yield ~ TMK_lag1 + RSK_lag1 + year", data=df).fit()
+    """Fit a multiple linear regression model."""
+    # Use Q('yield') to safely refer to column name 'yield'
+    model = smf.ols("Q('yield') ~ TMK_lag1 + RSK_lag1 + year", data=df).fit()
     return model
 
 
@@ -54,13 +58,13 @@ def plot_predictions(model, df, output_dir):
 def plot_polynomial_fit(df, x_var, y_var, output_dir, degree=2):
     plt.figure(figsize=(6, 4))
     sns.scatterplot(data=df, x=x_var, y=y_var)
-    
+
     x = df[x_var]
     y = df[y_var]
     coefs = Polynomial.fit(x, y, deg=degree).convert().coef
     x_range = np.linspace(x.min(), x.max(), 100)
     y_pred = sum(c * x_range**i for i, c in enumerate(coefs))
-    
+
     plt.plot(x_range, y_pred, color="red", label=f"Poly deg {degree}")
     plt.title(f"{y_var} vs {x_var} (Polynomial Fit)")
     plt.legend()

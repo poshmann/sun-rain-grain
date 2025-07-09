@@ -1,0 +1,47 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: MBP-LX66LM2L2Y
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+climate_clustering               1
+eda                              1
+merge_agriculture_climate        1
+model_analysis                   1
+parse_agriculture                1
+total                            6
+
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Jul  9 21:29:29 2025]
+localrule parse_agriculture:
+    input: data/raw/Agricultural_data.csv
+    output: outputs/agriculture_clean.csv
+    jobid: 1
+    reason: Code has changed since last execution
+    resources: tmpdir=/var/folders/kr/kv60yz950k3fpmr0v4lq3c100000gn/T
+RuleException:
+CalledProcessError in file "/Users/rozsurmiz/Desktop/sun-rain-grain/Snakefile", line 23:
+Command 'set -euo pipefail;  /opt/homebrew/Caskroom/miniforge/base/envs/snakemake-env/bin/python3.11 /Users/rozsurmiz/Desktop/sun-rain-grain/.snakemake/scripts/tmpqw4nsbp9.parse_agriculture.py' returned non-zero exit status 2.
+[Wed Jul  9 21:29:36 2025]
+Error in rule parse_agriculture:
+    message: None
+    jobid: 1
+    input: data/raw/Agricultural_data.csv
+    output: outputs/agriculture_clean.csv
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Wed Jul  9 21:29:36 2025]
+Error in rule parse_agriculture:
+    message: None
+    jobid: 1
+    input: data/raw/Agricultural_data.csv
+    output: outputs/agriculture_clean.csv
+Complete log(s): /Users/rozsurmiz/Desktop/sun-rain-grain/.snakemake/log/2025-07-09T212929.421267.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

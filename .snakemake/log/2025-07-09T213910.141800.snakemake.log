@@ -1,0 +1,65 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: MBP-LX66LM2L2Y
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+climate_clustering               1
+eda                              1
+merge_agriculture_climate        1
+model_analysis                   1
+total                            5
+
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Jul  9 21:39:10 2025]
+localrule merge_agriculture_climate:
+    input: outputs/agriculture_clean.csv, outputs/parsed_climate.csv
+    output: outputs/agri_climate_merged.csv
+    jobid: 3
+    reason: Missing output files: outputs/agri_climate_merged.csv; Updated input files: outputs/parsed_climate.csv
+    resources: tmpdir=/var/folders/kr/kv60yz950k3fpmr0v4lq3c100000gn/T
+[Wed Jul  9 21:39:10 2025]
+Finished jobid: 3 (Rule: merge_agriculture_climate)
+1 of 5 steps (20%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Jul  9 21:39:11 2025]
+localrule model_analysis:
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/model_summary.txt
+    jobid: 5
+    reason: Missing output files: outputs/results/model_summary.txt; Input files updated by another job: outputs/agri_climate_merged.csv
+    resources: tmpdir=/var/folders/kr/kv60yz950k3fpmr0v4lq3c100000gn/T
+Select jobs to execute...
+RuleException:
+CalledProcessError in file "/Users/rozsurmiz/Desktop/sun-rain-grain/Snakefile", line 77:
+Command 'set -euo pipefail;  python src/model_analysis.py -i outputs/agri_climate_merged.csv -o outputs/results' returned non-zero exit status 1.
+[Wed Jul  9 21:39:12 2025]
+Error in rule model_analysis:
+    message: None
+    jobid: 5
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/model_summary.txt
+    shell:
+        python src/model_analysis.py -i outputs/agri_climate_merged.csv -o outputs/results
+        (command exited with non-zero exit code)
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Wed Jul  9 21:39:12 2025]
+Error in rule model_analysis:
+    message: None
+    jobid: 5
+    input: outputs/agri_climate_merged.csv
+    output: outputs/results/model_summary.txt
+    shell:
+        python src/model_analysis.py -i outputs/agri_climate_merged.csv -o outputs/results
+        (command exited with non-zero exit code)
+Complete log(s): /Users/rozsurmiz/Desktop/sun-rain-grain/.snakemake/log/2025-07-09T213910.141800.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

@@ -2,24 +2,27 @@
 
 configfile: "config.yaml"
 
-# ========== RULE: Default Target ==========
+CITIES = config["cities"]
+
 rule all:
     input:
         "outputs/agriculture_clean.csv",
         "outputs/parsed_climate.csv",
         "outputs/agri_climate_merged.csv",
-        directory("outputs/eda")
+        directory("outputs/eda"),
+        "outputs/results/model_summary.txt",
+        "outputs/results/city_climate_clusters.png"
 
-# ========== RULE: Parse Agriculture Data ==========
+# === RULE: Parse Agriculture ===
 rule parse_agriculture:
     input:
         "data/raw/Agricultural_data.csv"
     output:
         "outputs/agriculture_clean.csv"
-    script:
-        "src/parse_agriculture.py"
+    shell:
+        "python src/parse_agriculture.py -i {input} -o {output}"
 
-# ========== RULE: Parse Climate Data ==========
+# === RULE: Parse Climate ===
 rule parse_climate:
     input:
         expand("data/raw/{city}", city=[
@@ -38,7 +41,7 @@ rule parse_climate:
     shell:
         "python src/parse_climate.py -i {input} -o {output}"
 
-# ========== RULE: Merge Agriculture and Climate Data ==========
+# === RULE: Merge Datasets ===
 rule merge_agriculture_climate:
     input:
         agri="outputs/agriculture_clean.csv",
@@ -53,7 +56,7 @@ rule merge_agriculture_climate:
             -o {output}
         """
 
-# ========== RULE: Exploratory Data Analysis ==========
+# === RULE: Exploratory Data Analysis ===
 rule eda:
     input:
         merged="outputs/agri_climate_merged.csv"
@@ -61,4 +64,26 @@ rule eda:
         directory("outputs/eda")
     shell:
         "python src/eda_analysis.py -i {input.merged} -o {output}"
+
+# === RULE: Model Analysis ===
+rule model_analysis:
+    input:
+        merged="outputs/agri_climate_merged.csv"
+    output:
+        summary="outputs/results/model_summary.txt"
+    params:
+        outdir="outputs/results"
+    shell:
+        "python src/model_analysis.py -i {input.merged} -o {params.outdir}"
+
+# === RULE: Climate Clustering ===
+rule climate_clustering:
+    input:
+        merged="outputs/agri_climate_merged.csv"
+    output:
+        clusters="outputs/results/city_climate_clusters.png"
+    params:
+        outdir="outputs/results"
+    shell:
+        "python src/climate_clustering.py -i {input.merged} -o {params.outdir}"
 
