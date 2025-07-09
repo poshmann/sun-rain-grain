@@ -1,5 +1,5 @@
-matplotlib
-numpy
-pandas
-statsmodels
+matplotlib==3.10.1
+numpy==2.3.0
+pandas==2.2.3
+statsmodels==0.14.4
 snakemake
