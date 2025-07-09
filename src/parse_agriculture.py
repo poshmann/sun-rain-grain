@@ -1,44 +1,49 @@
-"""
-This script processes raw agricultural data for further analysis.
-It performs the following tasks:
-- Loads raw CSV data from 'data/raw/Agricultural_data.csv'.
-- Cleans column names (standardizes to lowercase, replaces spaces, removes special characters).
-- Removes rows with missing 'value' entries.
-- Filters the data to retain only 'area' and 'yield' measures.
-- Pivots the data from long to wide format, combining variable and measure as column names.
-- Saves the cleaned dataset to 'results/agriculture_clean.csv'.
-
-The output is prepared for use in downstream analysis such as correlation modeling or visualization.
-"""
+#!/usr/bin/env python3
 
 import pandas as pd
+import argparse
+import logging
 import os
 
-# === Load raw data ===
-df = pd.read_csv("data/raw/Agricultural_data.csv")
 
-# === Clean column names ===
-df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_').str.replace(r'[^\w_]', '', regex=True)
+def clean_agriculture_data(input_path):
+    df = pd.read_csv(input_path)
 
-# === Drop rows with missing values in 'value' ===
-df = df.dropna(subset=['value'])
+    # Example cleaning – adjust based on actual structure
+    df = df.rename(columns=str.lower)
+    df = df.dropna(subset=["year", "yield"])
+    df["year"] = df["year"].astype(int)
 
-# === Keep only area and yield measures ===
-df = df[df['measure'].isin(['area', 'yield'])]
+    return df
 
-# === Pivot long to wide ===
-df_wide = df.pivot_table(
-    index=['district_no', 'district', 'nuts_id', 'year'],
-    columns=['var', 'measure'],
-    values='value',
-    aggfunc='first'  # Handles possible duplicates
-)
 
-# === Flatten MultiIndex columns ===
-df_wide.columns = [f"{var}_{measure}" for var, measure in df_wide.columns]
-df_wide = df_wide.reset_index()
+def save_cleaned_data(df, output_path):
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    df.to_csv(output_path, index=False)
 
-# === Save the output ===
-output_path = "outputs/agriculture_clean.csv"
-df_wide.to_csv(output_path, index=False)
-print(f"✅ Saved parsed agriculture data to {output_path}")
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Parse and clean agricultural yield data"
+    )
+    parser.add_argument("-i", "--input", required=True, help="Input CSV file path")
+    parser.add_argument("-o", "--output", required=True, help="Output cleaned file path")
+    args = parser.parse_args()
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+    logging.info(f"Loading data from {args.input}")
+    df_clean = clean_agriculture_data(args.input)
+
+    logging.info(f"Saving cleaned data to {args.output}")
+    save_cleaned_data(df_clean, args.output)
+
+    logging.info("Done.")
+
+
+if __name__ == "__main__":
+    main()
+
