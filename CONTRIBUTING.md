@@ -2,15 +2,16 @@
 
 Thank you for considering contributing to this project! We welcome ideas, feedback, and improvements from everyone in the group.
 
-## 🧠 How You Can Contribute
+## How You Can Contribute
 
-- 📌 Report bugs or suggest enhancements
-- 🧪 Improve code or add new functionality
-- 📊 Improve documentation or visualizations
-- 🧼 Help with data cleaning or organization
-- 🔍 Review pull requests or offer constructive feedback
+- Report bugs or suggest enhancements
+- Improve code or add new functionality
+- Contribute statistical models or analysis scripts
+- Improve documentation or visualizations
+- Help with data cleaning or organization
+- Review pull requests or offer constructive feedback
 
-## 🛠️ Setup Instructions
+## ️Setup Instructions
 
 To contribute code:
 
@@ -37,35 +38,24 @@ To contribute code:
 4. **Create a new branch** for your changes:
 
     ```bash
-    git checkout -b feature/your-feature-name
+    git checkout -b feat/your-feature-name
     ```
 
-5. **After making changes, commit and push**:
+5. **Use Conventional Commits**:
 
-    ```bash
-    git add .
-    git commit -m "Brief description of the change"
-    git push origin feature/your-feature-name
-    ```
+    Please use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) when writing commit messages, such as:
 
-6. Open a **merge request** on Git.UP and describe what you changed.
-
-## 🔄 Code Style
-
-- Follow PEP8 (Python style guide)
-- Use meaningful commit messages
-- Keep functions and files modular and well-named
-
-## 🤝 Collaboration Guidelines
-
-- Be respectful and inclusive
-- Ask questions — we can help each other
-- Use Git.UP issues to track bugs, suggestions, and work in progress
-
-## 📜 License
-
-By contributing to this project, you agree that your contributions will be licensed under the [MIT License](./LICENSE).
+    - `feat(model): add lagged regression term`
+    - `fix(data): handle missing temperature values`
+    - `docs(readme): update setup instructions`
 
 ---
 
-Thanks for helping make this project better!
+## Testing
+
+Please ensure your contributions don’t break existing functionality. Add tests or comments if needed for clarity.
+
+## Thank You!
+
+We appreciate your time and effort in helping improve this project!
+
