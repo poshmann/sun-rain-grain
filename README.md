@@ -136,7 +136,7 @@ Or run a specific rule:
 snakemake outputs/agri_climate_merged.csv
 ```
 
-## 🔍 What the Workflow Does
+## What the Workflow Does
 
 | Step                  | Script                   | Output Description                                |
 |-----------------------|--------------------------|---------------------------------------------------|
@@ -149,7 +149,7 @@ snakemake outputs/agri_climate_merged.csv
 
 ---
 
-## 📊 Outputs
+## Outputs
 
 - Correlation matrices (with and without lag)
 - Time series and scatter plots for climate vs. yield
@@ -160,7 +160,7 @@ snakemake outputs/agri_climate_merged.csv
 
 ---
 
-## 🧪 Tests
+## Tests
 
 If tests are implemented:
 
@@ -185,16 +185,16 @@ df['MESS_DATUM'] = pd.to_datetime(df['MESS_DATUM'], format='%Y%m%d')
 df[['TMK', 'RSK', 'SDK']].describe()
 ```
 
-## 📄 Citation
+## Citation
 
 If you use this workflow or any part of this project, please cite it using the metadata in the [`CITATION.cff`](CITATION.cff) file.
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License (see \`LICENSE\`).  
 The datasets are reused under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/), crediting DWD and Thünen Institute.
 
-## 🙋🙋🙋 Group 5: Sun Rain and Grain (Research Software Engineering)
+## Group 5: Sun Rain and Grain (Research Software Engineering)
 
 - Poshan Khanal  
 - Qazi Novera Tansue Nasa  
