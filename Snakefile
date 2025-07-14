@@ -11,8 +11,9 @@ rule all:
         "outputs/results/actual_vs_predicted_yield_interaction.png",
         "outputs/results/residuals_vs_fitted.png",
         "outputs/results/poly_fit_yield_vs_TMK.png",
-        "outputs/results/poly_fit_yield_vs_RSK.png",
-        "outputs/results/city_climate_clusters.png"
+        "outputs/results/poly_fit_yield_vs_rsk.png",
+        "outputs/results/city_climate_clusters.png",
+        "outputs/results/yield_by_cluster.png"
 
 # === RULE: Parse Agriculture Data ===
 rule parse_agriculture:
