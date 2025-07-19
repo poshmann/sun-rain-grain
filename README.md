@@ -137,18 +137,10 @@ pip install --editable .
 ### 5. Run on the example dataset
 
 We’ve provided a small subset under data/example/ so you can test end-to-end in ~1 min.
-```bash
-snakemake \
-  --cores 2 \
-  --configfile config/config.yaml \
-  --config data_dir=data/example outputs_dir=outputs/example
-```
 
 ### 6. Execute the full workflow
 ```bash
-snakemake \
-  --cores 4 \
-  --configfile config/config.yaml
+snakemake --cores 2 --configfile config/config_example.yaml
 ```
 Example outputs are in outputs/example/:
 - agri_climate_merged.csv
