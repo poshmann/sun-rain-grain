@@ -1,0 +1,53 @@
+district_no,district,nuts_id,year,var,measure,value,outlier
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,ArabLand,area,2839.0,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,district,area,18824.0,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,grain_maize,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,oats,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,potat_tot,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,rye,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,sb,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,silage_maize,yield,21.87,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,sugarbeet,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,triticale,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,wb,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,wrape,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2018,ww,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,ArabLand,area,2878.0,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,district,area,18824.0,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,grain_maize,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,oats,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,potat_tot,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,rye,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,sb,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,silage_maize,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,sugarbeet,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,triticale,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,wb,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,wrape,yield,,0
+12054,"Potsdam, kreisfreie Stadt",DE404,2019,ww,yield,,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,ArabLand,area,76843.3333333333,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,district,area,259202.0,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,grain_maize,yield,5.16,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,oats,yield,1.93,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,potat_tot,yield,9.01,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,rye,yield,2.56,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,sb,yield,1.62,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,silage_maize,yield,15.43,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,sugarbeet,yield,37.35,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,triticale,yield,2.97,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,wb,yield,3.55,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,wrape,yield,2.32,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2018,ww,yield,4.3,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,ArabLand,area,76686.6666666667,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,district,area,259202.0,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,grain_maize,yield,4.46,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,oats,yield,1.9,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,potat_tot,yield,,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,rye,yield,3.14,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,sb,yield,2.1,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,silage_maize,yield,18.6,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,sugarbeet,yield,50.02,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,triticale,yield,3.75,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,wb,yield,4.74,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,wrape,yield,1.88,0
+12069,"Potsdam-Mittelmark, Landkreis",DE40E,2019,ww,yield,4.44,0

@@ -1,20 +1,23 @@
+# config/config_example.yaml
+
+# — data inputs —
 cities:
   - Potsdam
-  - Köln
 
 years:
   - 2018
   - 2019
 
 data_paths:
-  weather_dir: "data/example/weather"
-  maize_dir:   "data/example/maize"
+  weather_dir: "data/example/climate"
+  maize_dir:   "data/example/agri"
 
+# — where to write example outputs —
 output_dirs:
   results: "outputs/example/results"
   plots:   "outputs/example/plots"
 
+# (any other keys you need, e.g. climate_variables)
 climate_variables:
   - TMK
   - RSK
-
