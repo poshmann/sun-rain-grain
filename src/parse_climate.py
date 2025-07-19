@@ -27,7 +27,7 @@ def combine_climate_data(file_list):
 
     if not all_data:
         raise ValueError("No valid climate data files were parsed.")
-    
+
     return pd.concat(all_data, ignore_index=True)
 
 
@@ -63,4 +63,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

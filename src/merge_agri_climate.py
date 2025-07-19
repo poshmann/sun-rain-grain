@@ -17,7 +17,7 @@ def merge_data(agri_path, climate_path):
             climate,
             how="inner",
             on=["year", "district"],
-            suffixes=("_agri", "_climate")
+            suffixes=("_agri", "_climate"),
         )
 
         # Optional: rename district → city for downstream consistency
@@ -48,8 +48,7 @@ def main():
     args = parser.parse_args()
 
     logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s - %(levelname)s - %(message)s"
+        level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
     )
 
     logging.info("Merging datasets...")
@@ -63,4 +62,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

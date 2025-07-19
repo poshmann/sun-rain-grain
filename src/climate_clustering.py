@@ -26,7 +26,9 @@ def merge_cluster_labels(df, cluster_df):
 
 def plot_clusters(cluster_df, output_dir):
     plt.figure(figsize=(6, 5))
-    sns.scatterplot(data=cluster_df, x="TMK", y="RSK", hue="cluster", palette="Set2", s=100)
+    sns.scatterplot(
+        data=cluster_df, x="TMK", y="RSK", hue="cluster", palette="Set2", s=100
+    )
     plt.title("City Clusters by Average Climate")
     plt.tight_layout()
     out_path = os.path.join(output_dir, "city_climate_clusters.png")
@@ -47,13 +49,19 @@ def plot_yield_by_cluster(df, output_dir):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Cluster cities by climate and compare yield")
+    parser = argparse.ArgumentParser(
+        description="Cluster cities by climate and compare yield"
+    )
     parser.add_argument("-i", "--input", required=True, help="Merged data CSV file")
     parser.add_argument("-o", "--output", required=True, help="Output directory")
-    parser.add_argument("-k", "--clusters", type=int, default=3, help="Number of clusters")
+    parser.add_argument(
+        "-k", "--clusters", type=int, default=3, help="Number of clusters"
+    )
     args = parser.parse_args()
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+    )
     os.makedirs(args.output, exist_ok=True)
 
     df = load_data(args.input)
@@ -71,4 +79,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

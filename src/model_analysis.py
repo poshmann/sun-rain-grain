@@ -13,6 +13,7 @@ from numpy.polynomial.polynomial import Polynomial
 from patsy import dmatrix, EvalFactor
 from statsmodels.tools.eval_measures import rmse
 
+
 def add_lag_features(df):
     """Add TMK and RSK lagged by one year per city."""
     df = df.sort_values(by=["city", "year"])
@@ -21,10 +22,12 @@ def add_lag_features(df):
     df = df.dropna(subset=["TMK_lag1", "RSK_lag1"])
     return df
 
+
 def fit_model(df):
     """Fit multiple linear regression with interaction term."""
     model = smf.ols("Q('yield') ~ TMK_lag1 * RSK_lag1 + year", data=df).fit()
     return model
+
 
 def save_model_summary(model, output_dir):
     path = os.path.join(output_dir, "model_summary_interaction.txt")
@@ -32,13 +35,17 @@ def save_model_summary(model, output_dir):
         f.write(model.summary().as_text())
     logging.info(f"Model summary saved to {path}")
 
+
 def plot_predictions(model, df, output_dir):
     df["predicted_yield"] = model.predict(df)
     plt.figure(figsize=(6, 4))
     sns.scatterplot(data=df, x="yield", y="predicted_yield", hue="city")
-    plt.plot([df["yield"].min(), df["yield"].max()],
-             [df["yield"].min(), df["yield"].max()],
-             color="red", linestyle="--")
+    plt.plot(
+        [df["yield"].min(), df["yield"].max()],
+        [df["yield"].min(), df["yield"].max()],
+        color="red",
+        linestyle="--",
+    )
     plt.xlabel("Actual Yield")
     plt.ylabel("Predicted Yield")
     plt.title("Actual vs Predicted Yield (Interaction Model)")
@@ -47,6 +54,7 @@ def plot_predictions(model, df, output_dir):
     plt.savefig(path)
     plt.close()
     logging.info(f"Prediction plot saved to {path}")
+
 
 def plot_residuals(model, output_dir):
     residuals = model.resid
@@ -62,6 +70,7 @@ def plot_residuals(model, output_dir):
     plt.savefig(path)
     plt.close()
     logging.info(f"Residual plot saved to {path}")
+
 
 def plot_polynomial_fit(df, x_var, y_var, output_dir, degree=2):
     plt.figure(figsize=(6, 4))
@@ -81,6 +90,7 @@ def plot_polynomial_fit(df, x_var, y_var, output_dir, degree=2):
     plt.savefig(path)
     plt.close()
     logging.info(f"Polynomial fit plot saved to {path}")
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -115,6 +125,6 @@ def main():
 
     logging.info("Modeling analysis complete.")
 
+
 if __name__ == "__main__":
     main()
-

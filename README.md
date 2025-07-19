@@ -111,27 +111,51 @@ cd sun-rain-grain
 
 ## How to Run the Workflow
 
-1. **Clone the repo**
-
+### 1. Clone the repo
 ```bash
 git clone https://gitup.uni-potsdam.de/khanal/sun-rain-grain.git
 cd sun-rain-grain
 ```
 
-2. **Activate environment** (if using conda)
-
+### 2. Create & activate a Python virtual environment
 ```bash
-conda activate sun-rain-grain
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-3. **Execute full workflow**
-
+### 3. Install dependencies
 ```bash
-snakemake --cores 1
+pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-Or run a specific rule:
+### 4. (Optional) Install the workflow as a package
+```bash
+pip install --editable .
+```
 
+### 5. Run on the example dataset
+
+We’ve provided a small subset under data/example/ so you can test end-to-end in ~1 min.
+```bash
+snakemake \
+  --cores 2 \
+  --configfile config/config.yaml \
+  --config data_dir=data/example outputs_dir=outputs/example
+```
+
+### 6. Execute the full workflow
+```bash
+snakemake \
+  --cores 4 \
+  --configfile config/config.yaml
+```
+Example outputs are in outputs/example/:
+- agri_climate_merged.csv
+- yield_by_cluster.png
+- city_climate_clusters.png
+
+### 7. Run a specific rule
 ```bash
 snakemake outputs/agri_climate_merged.csv
 ```

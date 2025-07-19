@@ -63,8 +63,7 @@ def main():
     os.makedirs(args.output, exist_ok=True)
 
     logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s - %(levelname)s - %(message)s"
+        level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
     )
 
     df = pd.read_csv(args.input)
@@ -98,4 +97,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
