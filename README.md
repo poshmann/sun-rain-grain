@@ -27,7 +27,7 @@ We combine long-term climate data from major DWD stations (1980–2020) with cro
 
 ```text
 .
-├── requirement.txt
+├── requirements.txt
 ├── CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE
