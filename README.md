@@ -136,28 +136,35 @@ pip install --editable .
 
 ### 5. Run on the example dataset
 
-We’ve provided a small subset under data/example/ so you can test end-to-end in ~1 min.
+We’ve provided a small Potsdam slice you can generate and run in ~1 min:
+```bash
+rm -rf outputs/
+python src/make_example_climate_potsdam.py
+```
+
+### 6. Run Snakemake with the example config
 ```bash
 snakemake --cores 1 --configfile config/config_example.yaml
 ```
+
 - Config used: config/config_example.yaml
 - Raw inputs:
-	data/example/climate/potsdam_example.txt
+	data/example/climate/potsdam_2018_2019.csv
 	data/example/agri/Agricultural_data_example.csv
 - Outputs:
-	Merged CSV → outputs/example/results/agri_climate_merged.csv
-	Plots → outputs/example/plots/*.png
+	Merged CSV → outputs/agri_climate_merged.csv
+	Plots → outputs/results/*.png
 
-### 6. Execute the full workflow
+### 7. Execute the full workflow
 ```bash
 snakemake --cores 2 --configfile config/config.yaml
 ```
-Example outputs are in outputs/example/:
+Example outputs are in outputs/:
 - agri_climate_merged.csv
 - yield_by_cluster.png
 - city_climate_clusters.png
 
-### 7. Run a specific rule
+### 8. Run a specific rule
 ```bash
 snakemake outputs/agri_climate_merged.csv
 ```
